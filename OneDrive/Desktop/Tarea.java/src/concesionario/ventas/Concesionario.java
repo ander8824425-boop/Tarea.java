@@ -1,3 +1,7 @@
+package concesionario.ventas;
+
+import concesionario.vehiculos.Vehiculo;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -6,17 +10,17 @@ import java.util.List;
  */
 public class Concesionario {
 
-    private String nombre;
-    private List<Vehiculo> inventario;
+    private String             nombre;
+    private List<Vehiculo>     inventario;
     private List<RegistroVenta> ventas;
 
     public Concesionario(String nombre) {
-        this.nombre = nombre;
+        this.nombre     = nombre;
         this.inventario = new ArrayList<>();
-        this.ventas = new ArrayList<>();
+        this.ventas     = new ArrayList<>();
     }
 
-    // ── Inventario ──────────────────────────────────────────────────────────
+    // ── Inventario ───────────────────────────────────────────────────────────
 
     /** Agrega un vehículo al inventario. */
     public void agregarVehiculo(Vehiculo v) {
@@ -24,12 +28,10 @@ public class Concesionario {
         System.out.println("Vehículo agregado: " + v);
     }
 
-    /** Busca un vehículo por su código. Retorna null si no existe. */
+    /** Busca un vehículo por código. Retorna null si no existe. */
     public Vehiculo buscarVehiculo(String codigo) {
         for (Vehiculo v : inventario) {
-            if (v.getCodigo().equalsIgnoreCase(codigo)) {
-                return v;
-            }
+            if (v.getCodigo().equalsIgnoreCase(codigo)) return v;
         }
         return null;
     }
@@ -37,29 +39,24 @@ public class Concesionario {
     /** Elimina un vehículo del inventario por código. */
     public boolean eliminarVehiculo(String codigo) {
         Vehiculo v = buscarVehiculo(codigo);
-        if (v != null) {
-            inventario.remove(v);
-            return true;
-        }
+        if (v != null) { inventario.remove(v); return true; }
         return false;
     }
 
-    /** Muestra todos los vehículos disponibles en el inventario. */
+    /** Muestra todos los vehículos disponibles. */
     public void mostrarInventario() {
         System.out.println("\n=== Inventario de " + nombre + " ===");
         if (inventario.isEmpty()) {
             System.out.println("  (sin vehículos disponibles)");
         } else {
-            for (Vehiculo v : inventario) {
-                System.out.println("  " + v);
-            }
+            for (Vehiculo v : inventario) System.out.println("  " + v);
         }
     }
 
     // ── Ventas ───────────────────────────────────────────────────────────────
 
     /**
-     * Registra una venta. El vehículo se retira del inventario al venderse.
+     * Registra una venta y retira el vehículo del inventario.
      *
      * @param codigoVehiculo código del vehículo a vender
      * @param monto          precio de venta
@@ -72,24 +69,21 @@ public class Concesionario {
             System.out.println("Error: no se encontró el vehículo con código " + codigoVehiculo);
             return false;
         }
-
         RegistroVenta registro = new RegistroVenta(monto, codigoVehiculo, comprador);
         ventas.add(registro);
-        eliminarVehiculo(codigoVehiculo); // el vehículo ya no está disponible
+        eliminarVehiculo(codigoVehiculo);
         System.out.println("Venta registrada exitosamente.");
         System.out.println(registro);
         return true;
     }
 
-    /** Muestra todos los registros de ventas. */
+    /** Muestra todos los registros de ventas y el total recaudado. */
     public void mostrarVentas() {
         System.out.println("\n=== Registro de Ventas de " + nombre + " ===");
         if (ventas.isEmpty()) {
             System.out.println("  (sin ventas registradas)");
         } else {
-            for (RegistroVenta r : ventas) {
-                System.out.println(r);
-            }
+            for (RegistroVenta r : ventas) System.out.println(r);
             System.out.printf("  Total recaudado: $%.2f%n", calcularTotalVentas());
         }
     }
@@ -97,14 +91,12 @@ public class Concesionario {
     /** Calcula el monto total de todas las ventas. */
     public double calcularTotalVentas() {
         double total = 0;
-        for (RegistroVenta r : ventas) {
-            total += r.getMontoVenta();
-        }
+        for (RegistroVenta r : ventas) total += r.getMontoVenta();
         return total;
     }
 
-    // Getters
-    public String getNombre() { return nombre; }
-    public List<Vehiculo> getInventario() { return inventario; }
-    public List<RegistroVenta> getVentas() { return ventas; }
+    // ── Getters ──────────────────────────────────────────────────────────────
+    public String              getNombre()     { return nombre; }
+    public List<Vehiculo>      getInventario() { return inventario; }
+    public List<RegistroVenta> getVentas()     { return ventas; }
 }

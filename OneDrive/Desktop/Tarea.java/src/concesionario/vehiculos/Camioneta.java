@@ -1,5 +1,7 @@
+package concesionario.vehiculos;
+
 /**
- * Representa una camioneta en el concesionario.
+ * Subclase de Vehiculo que representa una camioneta.
  */
 public class Camioneta extends Vehiculo {
 
@@ -10,8 +12,9 @@ public class Camioneta extends Vehiculo {
         this.capacidadCarga = capacidadCarga;
     }
 
-    public double getCapacidadCarga() { return capacidadCarga; }
-    public void setCapacidadCarga(double capacidadCarga) { this.capacidadCarga = capacidadCarga; }
+    // ── Getter / Setter ───────────────────────────────────────────────────────
+    public double getCapacidadCarga()               { return capacidadCarga; }
+    public void   setCapacidadCarga(double carga)   { this.capacidadCarga = carga; }
 
     @Override
     public String toString() {
